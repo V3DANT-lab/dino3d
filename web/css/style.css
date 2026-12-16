@@ -1,0 +1,280 @@
+/* ═══════════════════════════════════════════════════════════
+   DINO RUN 3D — UI styles
+   Palette echoes the hand-tracking cues: green + yellow
+   ═══════════════════════════════════════════════════════════ */
+:root {
+  --bg: #0b0f14;
+  --panel: rgba(13, 17, 23, 0.72);
+  --stroke: rgba(255, 255, 255, 0.09);
+  --text: #eaf2ff;
+  --muted: #9fb4d0;
+  --green: #3ddc84;
+  --green-deep: #1f9e5c;
+  --yellow: #ffd23f;
+  --red: #ff5f56;
+  --arcade: 'Press Start 2P', monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  user-select: none;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ── HUD ─────────────────────────────────────────────────── */
+#hud {
+  position: fixed;
+  top: 16px;
+  left: 20px;
+  z-index: 5;
+  pointer-events: none;
+}
+#score {
+  font-family: var(--arcade);
+  font-size: 26px;
+  color: var(--yellow);
+  text-shadow: 0 0 14px rgba(255, 210, 63, 0.45), 2px 2px 0 rgba(0, 0, 0, 0.55);
+}
+.score-label {
+  font-family: var(--arcade);
+  font-size: 10px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+#speed-panel {
+  margin-top: 10px;
+  font-family: var(--arcade);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+#speed-panel span { color: var(--green); }
+
+/* ── Hand tracking card ──────────────────────────────────── */
+#hand-card {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 300px;
+  z-index: 6;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 10px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+#hand-card.ok   { border-color: rgba(61, 220, 132, 0.55); box-shadow: 0 0 26px rgba(61, 220, 132, 0.18); }
+#hand-card.point{ border-color: rgba(255, 210, 63, 0.85); box-shadow: 0 0 30px rgba(255, 210, 63, 0.30); }
+
+.cam-wrap { position: relative; }
+#cam {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #000;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+.cam-status {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10.5px;
+  color: var(--text);
+  background: rgba(6, 10, 15, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 4px 9px;
+  border-radius: 99px;
+  backdrop-filter: blur(6px);
+}
+#cam-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6b7280;
+  flex: 0 0 auto;
+}
+#cam-dot.ok {
+  background: var(--green);
+  box-shadow: 0 0 8px var(--green);
+}
+#cam-dot.point {
+  background: var(--yellow);
+  box-shadow: 0 0 10px var(--yellow);
+  animation: pulse 0.55s infinite alternate;
+}
+@keyframes pulse { from { transform: scale(0.8); } to { transform: scale(1.35); } }
+
+.hand-help { margin-top: 9px; }
+.hh-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.hh-row b { color: var(--text); }
+.hh-row b.g { color: var(--green); }
+.key {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  padding: 2px 6px;
+}
+
+/* ── Overlays ────────────────────────────────────────────── */
+#overlay, #gameover {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, rgba(5, 9, 15, 0.35) 0%, rgba(4, 8, 14, 0.82) 100%);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+}
+#overlay.show, #gameover.show { opacity: 1; pointer-events: auto; }
+
+.panel {
+  text-align: center;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  padding: 36px 48px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.panel h1 {
+  font-family: var(--arcade);
+  font-size: 40px;
+  margin: 0 0 14px;
+  letter-spacing: 2px;
+  background: linear-gradient(100deg, var(--green) 20%, var(--yellow) 80%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.panel h1 span { color: #ffffff; -webkit-text-fill-color: #ffffff; opacity: 0.85; }
+.panel h2 {
+  font-family: var(--arcade);
+  font-size: 26px;
+  margin: 0 0 16px;
+  color: var(--red);
+  text-shadow: 0 0 16px rgba(255, 95, 86, 0.5);
+}
+.tag {
+  margin: 0 0 20px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gesture-demo {
+  font-size: 20px;
+  margin-bottom: 24px;
+  color: var(--text);
+}
+.gesture-demo .bounce { display: inline-block; animation: bob 1.1s ease-in-out infinite; }
+.gesture-demo b.g { color: var(--green); }
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+button {
+  font-family: var(--arcade);
+  font-size: 14px;
+  color: #06251a;
+  background: var(--green);
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 36px;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--green-deep), 0 12px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.06s, box-shadow 0.06s, filter 0.15s;
+}
+button:hover { filter: brightness(1.08); }
+button:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--green-deep); }
+.hint { margin: 18px 0 0; font-size: 11px; color: var(--muted); }
+.hint b { color: var(--text); }
+.hi {
+  margin: 14px 0 0;
+  font-family: var(--arcade);
+  font-size: 10px;
+  color: var(--yellow);
+  letter-spacing: 1px;
+}
+#final-score {
+  font-family: var(--arcade);
+  font-size: 15px;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+.best {
+  font-family: var(--arcade);
+  font-size: 11px;
+  color: var(--yellow);
+  margin: 4px 0 14px;
+  animation: blink 0.9s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0.25; } }
+.panel.small { padding: 30px 42px; }
+
+/* ── Milestone banner ────────────────────────────────────── */
+#banner {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 7;
+  font-family: var(--arcade);
+  font-size: 20px;
+  color: var(--yellow);
+  text-shadow: 0 0 18px rgba(255, 210, 63, 0.6), 2px 2px 0 rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+}
+#banner.pop { animation: pop 1.7s ease forwards; }
+@keyframes pop {
+  0%   { opacity: 0; transform: translateX(-50%) scale(0.6); }
+  14%  { opacity: 1; transform: translateX(-50%) scale(1.08); }
+  72%  { opacity: 1; transform: translateX(-50%) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-14px); }
+}
+
+/* ── Small screens ───────────────────────────────────────── */
+@media (max-width: 680px) {
+  #hand-card { width: 208px; }
+  .hand-help .hh-row:last-child { display: none; }
+  .panel h1 { font-size: 26px; }
+  .panel { padding: 26px 26px; }
+}

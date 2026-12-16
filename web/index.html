@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dino Run 3D — Hand Controlled</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div id="score-panel">
+        <div class="score-label">HI <span id="hiscore">00000</span></div>
+        <div id="score">00000</div>
+      </div>
+      <div id="speed-panel">SPEED <span id="speed">32</span> KM/H</div>
+    </div>
+
+    <!-- Hand tracking card -->
+    <aside id="hand-card" class="idle">
+      <div class="cam-wrap">
+        <img id="cam" src="/video" alt="hand tracking preview" />
+        <div class="cam-status"><span id="cam-dot" class="none"></span><span id="cam-text">connecting…</span></div>
+      </div>
+      <div class="hand-help">
+        <div class="hh-row"><span class="key">☝️</span> raise your <b>index finger</b> above the yellow line → <b class="g">JUMP</b></div>
+        <div class="hh-row"><span class="key">␣</span> Space also jumps &nbsp;·&nbsp; <span class="key">R</span> restart</div>
+      </div>
+    </aside>
+
+    <!-- Start overlay -->
+    <div id="overlay" class="show">
+      <div class="panel">
+        <h1>DINO<span>RUN</span>3D</h1>
+        <p class="tag">a hand-controlled endless runner</p>
+        <div class="gesture-demo"><span class="bounce">✋ ➜ ☝️</span> = <b class="g">JUMP</b></div>
+        <button id="play">PLAY</button>
+        <p class="hint">press <b>Space</b> — or simply raise your index finger ☝️</p>
+        <p class="hi">HIGH SCORE <span id="hiscore2">00000</span></p>
+      </div>
+    </div>
+
+    <!-- Game over overlay -->
+    <div id="gameover">
+      <div class="panel small">
+        <h2>GAME OVER</h2>
+        <p id="final-score">SCORE 00000</p>
+        <p id="new-best" class="best hidden">★ NEW HIGH SCORE ★</p>
+        <button id="restart">RESTART</button>
+        <p class="hint">Space · click · or point ☝️ again</p>
+      </div>
+    </div>
+
+    <div id="banner"></div>
+  </div>
+
+  <!-- three.js: local vendored copy first, CDN fallback second -->
+  <script src="/static/js/vendor/three.min.js"></script>
+  <script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+  <script src="/static/js/game.js"></script>
+</body>
+</html>

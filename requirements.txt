@@ -1,0 +1,5 @@
+# Dino Run 3D — backend dependencies
+aiohttp>=3.8            # async web server: static files + MJPEG stream + WebSocket
+opencv-python>=4.7      # webcam capture + landmark drawing (use opencv-python-headless on headless servers)
+mediapipe==0.10.13      # legacy mp.solutions.hands API was removed in later 0.10.x / 1.x — 0.10.13 is verified
+numpy>=1.23             # mediapipe 0.10.13 verified working with numpy 1.26 and 2.5
